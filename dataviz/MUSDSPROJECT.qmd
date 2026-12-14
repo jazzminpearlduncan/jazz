@@ -3,9 +3,8 @@ title: "Concert Attendance Project"
 format: html
 ---
 
-# Learning the Data
 
-## Loading files and reading the data
+# PAST
 
 ```{r, message=FALSE}
 # Load libraries
@@ -18,7 +17,7 @@ library(writexl)
 all_years_files <- 
   # rules for how to search the folder
   list.files(
-    path = "MDSDATA",
+    path = "past",
     # see: regular expressions
     pattern = ".csv$" ,
     full.names = TRUE
@@ -28,15 +27,6 @@ all_years_data <- setNames(
   lapply(all_years_files, read_csv),
   basename(all_years_files))
 
-```
-
-## Cleaning the Data
-
-### Create function to read, clean, and update Dates in each dataset
-### Place all data into one dataset
-# add all data to one data frame
-
-```{r}
 
 # creating function to make it so that all datasets can be added together cleanly
 standardize_data <- function(filename) {
@@ -243,13 +233,14 @@ standardize_data <- function(filename) {
 
 
 # creates list of the filenames without full filepath
-files <- basename(all_years_files)
+past_files <- basename(all_years_files)
 
  
-temp <- map(files, standardize_data) |>
+past_temp <- map(past_files, standardize_data) |>
   bind_rows() 
 
-temp <- temp |>
+
+temp <- past_temp |>
   select(Date, Semester_Year, Time2, Location, Event_Name, Count, Event_Type, Genre, Instrument, Day_of_Week)
 
 temp |>
@@ -260,6 +251,10 @@ temp |>
 
 ```
 
+
+## Visiualizing the Past
+
+### Average Attendees By Event Type Per Year
 
 ```{r}
 
@@ -284,7 +279,8 @@ ggsave("type.png", width = 12, height = 8, dpi = 300)
 
 ```
 
-### 2012-2013
+
+### Average Attendees By Genre Per Year
 
 ```{r}
 
@@ -311,6 +307,9 @@ ggsave("genre.png", width = 12, height = 8, dpi = 300)
 
 
 ```
+
+
+### Average Attendees Per Year, and COVID specs
 
 ```{r}
 
@@ -349,7 +348,7 @@ ggsave("covid.png", width = 12, height = 8, dpi = 300)
 
 ```
 
-
+### Number of Events By Location & Day of Week
 ```{r}
 
 # Number of Events By Location
@@ -368,10 +367,6 @@ temp |>
   scale_fill_brewer(palette = "Dark2")
 
 
-```
-
-```{r}
-
 # Number of Events by Day of Week
 
 temp |>
@@ -389,6 +384,7 @@ temp |>
 
 ```
 
+### Avg by
 
 ```{r}
 
@@ -404,9 +400,6 @@ temp |>
     title = "Average Number of Attendees by Weekday"
   ) 
 
-```
-
-```{r}
 
 # Average Attendees for Each Day over Years
 temp |>
@@ -452,3 +445,261 @@ temp |>
 ```
 
 
+
+
+# PRESENT
+```{r}
+# Load packages
+library(tidyverse)
+library(lubridate)
+library(readr)
+
+
+# Read csv files containing the survey data
+survey_socials_data <- 
+  # rules for how to search the folder
+  list.files(
+    path = "present",
+    # see: regular expressions
+    pattern = ".csv$" ,
+    full.names = TRUE
+  )
+present_files <- basename(survey_socials_data)
+present_temp <- present_files 
+
+present_temp
+
+# ==========================================
+# 1. READ FILES
+# ==========================================
+
+posts <- read_csv("present/posts.csv", show_col_types = FALSE)
+
+reels <- read_csv("present/reels.csv", show_col_types = FALSE)
+
+stories <- read_csv("present/stories.csv", show_col_types = FALSE)
+
+insights <- read_csv("present/audience_insights.csv", show_col_types = FALSE)
+insights
+# ==========================================
+# 2. FUNCTION TO CLEAN AND CONVERT TIMESTAMPS
+# ==========================================
+
+prepare_instagram_data <- function(data, content_type, metrics) {
+
+  # Find the original creation timestamp column
+  time_column <- grep(
+    "Media Thumbnail/creation_timestamp$",
+    names(data),
+    value = TRUE
+  )
+
+  if (length(time_column) == 0) {
+    stop(paste("No timestamp column found for", content_type))
+  }
+
+  # Convert Unix timestamp into a date
+  data <- data |>
+    mutate(
+      Timestamp = as.numeric(.data[[time_column[1]]]),
+
+      Date = as_datetime(
+        Timestamp,
+        origin = "1970-01-01",
+        tz = "UTC"
+      ),
+
+      Date = as.Date(Date),
+
+      # Format date as MM/DD/YYYY and convert using mdy
+      Date = mdy(format(Date, "%m/%d/%Y"))
+    )
+
+  # Extract engagement metrics
+  for (metric in names(metrics)) {
+
+    metric_column <- names(data)[
+      endsWith(
+        names(data),
+        paste0("/", metrics[[metric]], "/value")
+      )
+    ]
+
+    if (length(metric_column) > 0) {
+
+      data[[metric]] <- parse_number(
+        as.character(data[[metric_column[1]]])
+      )
+
+    } else {
+
+      data[[metric]] <- NA_real_
+
+    }
+
+  }
+
+  # Summarize by date
+  daily_data <- data |>
+
+    filter(!is.na(Date)) |>
+
+    group_by(Date) |>
+
+    summarise(
+
+      Content_Count = n(),
+
+      across(
+        all_of(names(metrics)),
+        ~ sum(.x, na.rm = TRUE)
+      ),
+
+      .groups = "drop"
+
+    )
+
+  # Rename columns by content type
+  names(daily_data)[-1] <- paste0(
+    content_type,
+    "_",
+    names(daily_data)[-1]
+  )
+
+  daily_data
+
+}
+
+
+# ==========================================
+# 3. DEFINE METRICS FOR EACH FILE
+# ==========================================
+
+post_metrics <- c(
+  Reach = "Accounts reached",
+  Impressions = "Impressions",
+  Likes = "Likes",
+  Comments = "Comments",
+  Shares = "Shares",
+  Saves = "Saves",
+  Profile_Visits = "Profile visits",
+  Follows = "Follows"
+)
+
+
+reel_metrics <- c(
+  Reach = "Accounts reached",
+  Plays = "Instagram Plays",
+  Likes = "Instagram Likes",
+  Comments = "Instagram Comments",
+  Shares = "Instagram Shares",
+  Saves = "Instagram Saves"
+)
+
+
+story_metrics <- c(
+  Reach = "Accounts reached",
+  Impressions = "Impressions",
+  Shares = "Shares",
+  Reactions = "Reactions",
+  Profile_Visits = "Profile visits",
+  Follows = "Follows",
+  Replies = "Replies",
+  Link_Taps = "External link taps"
+)
+
+
+# ==========================================
+# 4. CLEAN EACH DATASET
+# ==========================================
+
+posts_clean <- prepare_instagram_data(
+  posts,
+  "Post",
+  post_metrics
+)
+
+reels_clean <- prepare_instagram_data(
+  reels,
+  "Reel",
+  reel_metrics
+)
+
+stories_clean <- prepare_instagram_data(
+  stories,
+  "Story",
+  story_metrics
+)
+
+
+# ==========================================
+# 5. JOIN ALL DATASETS BY DATE
+# ==========================================
+
+instagram_daily <- posts_clean |>
+
+  full_join(
+    reels_clean,
+    by = "Date"
+  ) |>
+
+  full_join(
+    stories_clean,
+    by = "Date"
+  ) |>
+
+  arrange(Date)
+
+
+# ==========================================
+# 6. REPLACE MISSING VALUES
+# ==========================================
+
+instagram_daily <- instagram_daily |>
+
+  mutate(
+    across(
+      where(is.numeric),
+      ~ replace_na(.x, 0)
+    )
+  )
+
+
+# ==========================================
+# 7. VIEW FINAL DATASET
+# ==========================================
+
+View(instagram_daily)
+
+# Check dates
+range(instagram_daily$Date)
+
+# Check structure
+glimpse(instagram_daily)
+
+# Export combined dataset
+write_csv(
+  instagram_daily,
+  "instagram_combined_daily.csv"
+)
+
+
+present_data <- setNames(
+  lapply(survey_socials_data, read_csv),
+  basename(survey_socials_data))
+
+```
+
+# FUTURE
+
+```{r}
+
+library(shiny)
+library(ggplot2)
+
+
+
+
+
+
+```
