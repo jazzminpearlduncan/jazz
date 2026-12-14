@@ -17,7 +17,7 @@
         "  output: true\n",
         "---"
       ],
-      "id": "f4af29fb"
+      "id": "d069a920"
     },
     {
       "cell_type": "code",
@@ -56,7 +56,7 @@
         "\n",
         "HTML(transit_chart.svg)"
       ],
-      "id": "7fad5a62",
+      "id": "c69275f8",
       "execution_count": null,
       "outputs": []
     },
@@ -120,7 +120,7 @@
         "}\n",
         "</style>"
       ],
-      "id": "9a864aa2"
+      "id": "3cd0d8c2"
     }
   ],
   "metadata": {

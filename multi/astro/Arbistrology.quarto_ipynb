@@ -25,7 +25,7 @@
         "\n",
         "*Your location has already been collected via GPS Tracking.*\n"
       ],
-      "id": "2d2a7049"
+      "id": "5e6b02eb"
     },
     {
       "cell_type": "code",
@@ -741,7 +741,7 @@
         "# Display the HTML\n",
         "display(HTML(html_content))"
       ],
-      "id": "22df5927",
+      "id": "b0ad9b36",
       "execution_count": null,
       "outputs": []
     }
