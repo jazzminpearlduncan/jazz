@@ -202,19 +202,19 @@ standardize_data <- function(filename) {
       
       if (inherits(cleaning_data$Time, "difftime")) {
         cleaning_data <- cleaning_data |>
-          mutate(Time2 = hms::as_hms(Time))
+          mutate(Time = hms::as_hms(Time))
       } else {
       cleaning_data <- cleaning_data |>
         
         # standardize time values
-        mutate(Time2 = parse_date_time(
+        mutate(Time = parse_date_time(
           Time,
           # acceptable formats: 12hr:MinSecpm, 12hrpm, 12hr pm, 12hr:Minpm
           orders = c("I:M p", "I p", "Ip", "I:Mp"),
           quiet = FALSE)
     
         ) |>
-        mutate(Time2 = hms::as_hms(Time2))
+        mutate(Time = hms::as_hms(Time))
       
       }
           
@@ -241,7 +241,8 @@ past_temp <- map(past_files, standardize_data) |>
 
 
 temp <- past_temp |>
-  select(Date, Semester_Year, Time2, Location, Event_Name, Count, Event_Type, Genre, Instrument, Day_of_Week)
+  select(Date, Time, Semester_Year, Location, Event_Type, Event_Name, Count, Genre, Instrument, Day_of_Week)
+temp
 
 temp |>
   filter(Genre == "Other", Instrument == "Other", Event_Type != "Student Project/Recital") |>
@@ -479,8 +480,7 @@ reels <- read_csv("present/reels.csv", show_col_types = FALSE)
 
 stories <- read_csv("present/stories.csv", show_col_types = FALSE)
 
-insights <- read_csv("present/audience_insights.csv", show_col_types = FALSE)
-insights
+
 # ==========================================
 # 2. FUNCTION TO CLEAN AND CONVERT TIMESTAMPS
 # ==========================================
@@ -687,6 +687,8 @@ write_csv(
 present_data <- setNames(
   lapply(survey_socials_data, read_csv),
   basename(survey_socials_data))
+
+instagram_daily
 
 ```
 
