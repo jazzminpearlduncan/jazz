@@ -1,0 +1,12 @@
+name: musicdeptdata
+title: musicdeptdata
+username: jazzminpearlduncan
+account: jazzminpearlduncan
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18641968
+bundleId: 12946313
+url: https://jazzminpearlduncan.shinyapps.io/musicdeptdata/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

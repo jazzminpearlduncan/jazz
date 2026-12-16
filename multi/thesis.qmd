@@ -1,0 +1,57 @@
+---
+title: "Apple Juice"
+subtitle: "Music Videos & Black Music Television as Sites of Creative & Cultural Alchemy"
+author: "An audiovisual art project by Jazzmin Pearl Duncan"
+date: "December 9, 2026"
+format: html
+---
+<body class="apple-juice-page">
+
+## Overview
+
+*What can a music video become?*
+
+APPLE JUICE: Music Videos & Black Music Television as Sites of Creative & Cultural Alchemy is an audiovisual art project exploring the possibilities of the music video as an experimental and expressive form. Moving between music video, short film, digital visualization, sound collage, and installation, the project investigates the relationship between music, moving images, cultural memory, identity, and spectatorship. Drawing from Black music and visual culture, APPLE JUICE combines sampled sounds, found footage, digital imagery, and personal references to create new relationships between familiar cultural materials.
+
+<div style="display: flex; flex-direction: column; gap: 30px; align-items: flex-start;">
+
+  <video controls style="width: 800px; max-width: 100%; height: auto; display: block;">
+    <source src="installation/video.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+
+
+Using alchemy as a metaphor for artistic transformation, the project considers how existing sounds and images can be rearranged to produce meanings beyond their original contexts. Through sampling, editing, layering, juxtaposition, and visual experimentation, individual works explore themes of childhood wonder, attention, artistic identity, memory, inheritance, and diasporic connection. Presented through a television-based installation accompanied by collage, APPLE JUICE reflects on the history of music television, particularly its significance as a space for Black artistic expression and cultural visibility. Ultimately, the project proposes the music video as an open audiovisual form—one capable of becoming an experiment, an archive, a performance, or an environment for encountering sound and image.
+
+  <img
+    src="installation/close.jpg"
+    alt="APPLE JUICE project collage"
+    style="width: 700px; max-width: 100%; height: auto; display: block;"
+  >
+
+</div>
+
+## Installation
+
+The APPLE JUICE installation brings the project's individual audiovisual works together through a television display and surrounding collage elements. The television serves as the central viewing object, referencing the familiar experience of watching music videos through domestic television and the broader history of music television as a space where music, moving images, and popular culture intersect.
+
+The use of television is also a reference to Black music television and the importance of platforms such as Black Entertainment Television (BET), which helped create spaces for Black artists, performers, and audiences within mainstream media. By presenting the works through a television, the installation acknowledges the cultural significance of music-video programming while recontextualizing that viewing experience within an art environment. It considers television not only as a device for distributing entertainment, but also as a site of representation, cultural visibility, and artistic circulation.
+
+Surrounding the television, collage functions as an extension of the project's visual language. Like the music and video samples used throughout APPLE JUICE, the collage brings together separate images, references, and materials to create new relationships. It reflects the project's interest in assembling fragments and transforming them through placement and juxtaposition.
+
+<img 
+  src="installation/tvoff.jpg" 
+  alt="APPLE JUICE project DVD cases"
+  class="project-image"
+  style="width: 800px; height: auto;"
+>
+
+Together, the television and collage create a viewing environment that connects the individual works to the larger concept of creative and cultural alchemy. Rather than presenting the videos as isolated digital files, the installation allows them to exist as parts of a shared visual and sonic experience. The audience encounters both the moving images on the screen and the surrounding physical arrangement, bringing the project's central ideas of transformation, memory, and cultural connection into the exhibition space.
+
+<img 
+  src="installation/collage.jpg" 
+  alt="APPLE JUICE project DVD cases"
+  class="project-image"
+  style="width: 800px; height: auto;"
+>
+

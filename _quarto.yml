@@ -11,6 +11,8 @@ website:
            
       - text: "Multi-Media Projects"
         menu:
+         - text: "Apple Juice Senior Thesis"
+           href: multi/thesis.qmdt
          - text: "Halloweekend in Claremont Documentary"
            href: multi/Halloweekend.qmd
          - text: "The Loop Zine"

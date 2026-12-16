@@ -15,6 +15,17 @@ h1.title {
     font-size: 2.5em; 
 }
 
+.subtitle {
+  text-align: center;
+}
+
+/* Hide sidebar/table of contents only on APPLE JUICE */
+.apple-juice-page .toc,
+.apple-juice-page .table-of-contents,
+.apple-juice-page #table-of-contents,
+.apple-juice-page .sidebar {
+  display: none !important;
+}
 
 code {
     font-family: "Arial", Sans-Serif;

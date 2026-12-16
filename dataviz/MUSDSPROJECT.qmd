@@ -427,21 +427,22 @@ temp |>
   geom_smooth(se = FALSE) +
   labs(x = "Year",
     y = "Average Count",
-    title = "Number of Attendees by Weekday"
+    title = "Number of Attendees by Genre"
   ) 
 
 
 temp |>
   filter(!is.na(Location), !is.na(Count)) |>
-  group_by(Semester_Year, Location) |>
-  summarise(avg_count_per_location = mean(Count)) |>
-  ggplot(aes(x = Semester_Year, y = avg_count_per_location, color = Location)) +
+  group_by(Semester_Year, Event_Type) |>
+  summarise(avg_count_per_type = mean(Count)) |>
+  ggplot(aes(x = Semester_Year, y = avg_count_per_type, color = Event_Type)) +
   geom_point() + 
   geom_smooth(se = FALSE) +
   labs(x = "Year",
     y = "Average Count",
-    title = "Number of Attendees by Weekday"
-  ) 
+    title = "Number of Attendees by Type"
+  ) +
+  scale_color_brewer(palette = "Paired")
 
 ```
 
@@ -669,19 +670,19 @@ instagram_daily <- instagram_daily |>
 # 7. VIEW FINAL DATASET
 # ==========================================
 
-View(instagram_daily)
+#View(instagram_daily)
 
 # Check dates
-range(instagram_daily$Date)
+#range(instagram_daily$Date)
 
 # Check structure
-glimpse(instagram_daily)
+#glimpse(instagram_daily)
 
 # Export combined dataset
-write_csv(
-  instagram_daily,
-  "instagram_combined_daily.csv"
-)
+##!write_csv(
+#  instagram_daily,
+ # "instagram_combined_daily.csv"
+#)
 
 
 present_data <- setNames(
